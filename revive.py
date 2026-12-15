@@ -104,10 +104,16 @@ def say(msg: str = "") -> None:
     print(msg, flush=True)
 
 
+def walk(root: Path) -> list:
+    """Everything below root in the same order on every system.
+    (Sorting Path objects ignores upper/lower case on Windows only.)"""
+    return sorted(root.rglob("*"), key=lambda p: p.relative_to(root).parts)
+
+
 def tree_digest(root: Path, skip: tuple = ()) -> dict[str, str]:
     """relative path -> SHA-256 for every file below root."""
     return {p.relative_to(root).as_posix(): sha256_file(p)
-            for p in sorted(root.rglob("*")) if p.is_file()
+            for p in walk(root) if p.is_file()
             and p.relative_to(root).as_posix() not in skip}
 
 
@@ -407,7 +413,7 @@ def dat_build(orig: bytes, key: bytes, ks: bytes, ini: str) -> bytes:
 # ====================================================================== GP4
 def write_gp4(root: Path) -> Path:
     files, dirs = [], []
-    for p in sorted(root.rglob("*")):
+    for p in walk(root):
         rel = p.relative_to(root).as_posix()
         if p.is_file():
             files.append(f'    <file targ_path="{rel}" orig_path="{rel}"/>')

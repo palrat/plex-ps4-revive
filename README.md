@@ -31,7 +31,7 @@ You do **not** need any other tools, and you do not need a PSN account.
 ## Step 1 — Download this tool
 
 Open the [latest release](https://github.com/palrat/plex-ps4-revive/releases/latest)
-and download `plex-ps4-revive-v1.0.0.zip`. Unzip it. You now have a folder called
+and download `plex-ps4-revive-v1.0.1.zip` (or newer). Unzip it. You now have a folder called
 `plex-ps4-revive`.
 
 ## Step 2 — Download the Plex package
@@ -116,8 +116,9 @@ over it. Nothing else is changed — every other file is checked to be identical
 **Which firmware?** Tested on firmware 12.02 with GoldHEN. The Homebrew Store lists
 Plex 2.03 for firmware 7.50 and newer.
 
-**Which computers were tested?** Linux. The Windows part was tested with the same
-Windows program under Wine. macOS is not tested yet — please report if it works.
+**Which computers were tested?** Linux, and Windows Python with
+`revive-windows.bat` under Wine. macOS is not tested yet — please report if it
+works.
 
 **What if it breaks again?** Then Plex has probably moved its PS4 client to a new
 address. Run the tool with the new address, for example:
@@ -141,9 +142,9 @@ server — work normally.
 
 - The release ZIP contains only what you see in this repository: two Python/batch
   scripts, text files, and the fixed LibOrbisPkg build in `third_party/` (source
-  patch included, reproducible — see its README). VirusTotal scans:
-  [release ZIP](https://www.virustotal.com/gui/file/71f9211335e50b61e8ee8a491c7f3d38ad963902d051200b8899f4a830430271),
-  [PkgTool.Core.dll](https://www.virustotal.com/gui/file/2061489481647c59176db5a57d5f3a40b3ce611fc1cf8a3ab4a4c5efa4b06f58),
+  patch included, reproducible — see its README). VirusTotal scans: the release ZIP is linked on its
+  [release page](https://github.com/palrat/plex-ps4-revive/releases/latest);
+  the two DLLs: [PkgTool.Core.dll](https://www.virustotal.com/gui/file/2061489481647c59176db5a57d5f3a40b3ce611fc1cf8a3ab4a4c5efa4b06f58),
   [LibOrbisPkg.Core.dll](https://www.virustotal.com/gui/file/5a01e44d5ecc10e723387d5c1a014643879e3c027ce62428df73d6d882a00009).
 - On first use the tool downloads only from the original sources and checks every
   download against a fixed SHA-256 before using it:
